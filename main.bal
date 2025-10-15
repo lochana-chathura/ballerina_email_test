@@ -23,21 +23,21 @@ isolated function emailSendFunc(string to) returns error? {
     io:println("Init ...");
     email:SmtpConfiguration smtpConfig = {
         port,
-        security: email:START_TLS_AUTO
+        security: email:START_TLS_NEVER
     };
 
     email:SmtpClient|email:Error smtpClient = new (host, clientConfig = smtpConfig);
     if smtpClient is error {
-        io:println("smtp client creation failed:" + smtpClient.message());
-        return error("smtp client creation failed" + smtpClient.message());
+        io:println("smtp client creation failed: " + smtpClient.message());
+        return error("smtp client creation failed " + smtpClient.message());
     }
     io:println("Client creation successful ...");
 
-    email:Message message = {"to": to, "subject": "Test Subject New", "body": "Sample body", "from": "noreply@magnacare.com"};
+    email:Message message = {to, "subject": "Test Subject New", "body": "Sample body", "from": "noreply@magnacare.com"};
     email:Error? sendMessage = smtpClient->sendMessage(message);
     if sendMessage is email:Error {
-        io:println("email send failed:" + sendMessage.message());
-        return error("email send failed" + sendMessage.message());
+        io:println("email send failed: " + sendMessage.message());
+        return error("email send failed " + sendMessage.message());
     }
     io:println("email send successful");
 }
